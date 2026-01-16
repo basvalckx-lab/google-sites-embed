@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embedded content for Google Sites</title>
+  <style>
+    :root{
+      --max: 1040px;
+      --pad: 20px;
+      --border: #e6e6e6;
+      --text: #111;
+      --muted: #555;
+      --bg: #fff;
+    }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: var(--pad); }
+    .hero{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    h1{ margin: 0 0 10px; font-size: 28px; }
+    p{ margin: 0 0 12px; line-height: 1.6; }
+    .muted{ color: var(--muted); font-size: 14px; }
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: 1.4fr 0.6fr; }
+    }
+    .card{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .btnrow{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 10px; }
+    a.btn{
+      display:inline-block;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #111;
+      text-decoration:none;
+      color:#111;
+      font-weight:600;
+    }
+    a.btn.secondary{
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    ul{ margin: 10px 0 0 18px; padding: 0; }
+    li{ margin: 6px 0; }
+    .langbar{
+      display:flex;
+      gap:10px;
+      margin: 0 0 14px;
+      align-items:center;
+    }
+    select{
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background:#fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="langbar">
+        <span class="muted">Language:</span>
+        <select id="lang">
+          <option value="en" selected>English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+
+      <h1 data-en="Embedded section title" data-ja="埋め込みセクションのタイトル">
+        Embedded section title
+      </h1>
+      <p class="muted"
+         data-en="This content is designed to embed cleanly in Google Sites."
+         data-ja="このコンテンツは Google サイトにきれいに埋め込めるように設計されています。">
+        This content is designed to embed cleanly in Google Sites.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <p data-en="Main content area. Add your introduction, program text, or announcements here."
+             data-ja="メイン本文エリア。紹介文、プログラム、告知などをここに追加できます。">
+            Main content area. Add your introduction, program text, or announcements here.
+          </p>
+
+          <div class="btnrow">
+            <a class="btn" href="#" target="_blank" rel="noopener"
+               data-en="Primary action" data-ja="主要アクション">Primary action</a>
+            <a class="btn secondary" href="#" target="_blank" rel="noopener"
+               data-en="Secondary link" data-ja="サブリンク">Secondary link</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <p><strong data-en="Key info" data-ja="基本情報">Key info</strong></p>
+          <ul>
+            <li class="muted" data-en="Date: ..." data-ja="日時：...">Date: ...</li>
+            <li class="muted" data-en="Venue: ..." data-ja="会場：...">Venue: ...</li>
+            <li class="muted" data-en="Contact: ..." data-ja="連絡先：...">Contact: ...</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const langSelect = document.getElementById('lang');
+
+    function applyLang(lang){
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const value = el.getAttribute(lang === 'ja' ? 'data-ja' : 'data-en');
+        if (value) el.textContent = value;
+      });
+    }
+
+    langSelect.addEventListener('change', () => applyLang(langSelect.value));
+    applyLang('en');
+  </script>
+</body>
+</html>
